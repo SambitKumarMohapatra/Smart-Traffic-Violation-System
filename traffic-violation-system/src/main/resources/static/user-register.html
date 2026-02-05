@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - Traffic Violation System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>👤 User Registration</h1>
+                <p>Create your account to manage traffic challans</p>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" required placeholder="Enter your mobile number">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicleNumbers">Vehicle Numbers (Optional)</label>
+                    <textarea id="vehicleNumbers" name="vehicleNumbers"
+                              placeholder="Enter vehicle numbers, one per line (e.g.:
+DL01AB1234
+MH12CD5678)"></textarea>
+                    <small>Add multiple vehicle numbers separated by new lines</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Register</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="user-login.html">Login here</a></p>
+                <p><a href="index.html">← Back to Home</a></p>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const mobile = document.getElementById('mobile').value;
+        const password = document.getElementById('password').value;
+        const vehicleNumbersText = document.getElementById('vehicleNumbers').value;
+
+        // Convert vehicle numbers text to array
+        const vehicleNumbers = vehicleNumbersText
+            .split('\n')
+            .map(vn => vn.trim())
+            .filter(vn => vn.length > 0);
+
+        const messageDiv = document.getElementById('message');
+
+        try {
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    mobile,
+                    password,
+                    vehicleNumbers: vehicleNumbers.length > 0 ? vehicleNumbers : null
+                })
+            });
+
+            const data = await response.text();
+
+            if (response.ok) {
+                messageDiv.innerHTML = '<div class="success-message">Registration successful! Redirecting to login...</div>';
+                setTimeout(() => {
+                    window.location.href = 'user-login.html';
+                }, 2000);
+            } else {
+                messageDiv.innerHTML = `<div class="error-message">Registration failed: ${data}</div>`;
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            messageDiv.innerHTML = `<div class="error-message">Registration failed: ${error.message}</div>`;
+        }
+    });
+</script>
+</body>
+</html>

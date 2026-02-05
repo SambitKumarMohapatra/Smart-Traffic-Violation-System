@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+<body>
+<div class="container">
+    <h2>Admin Dashboard</h2>
+
+    <section>
+        <h3>Create Challan</h3>
+        <form id="createForm">
+        <label>Vehicle Number</label>
+        <input id="vnum" type="text" required>
+
+        <label>Violation Type</label>
+        <input id="vtype" type="text">
+
+        <label>Amount</label>
+        <input id="amount" type="number" step="0.01">
+
+        <label>Due Date</label>
+        <input id="duedate" type="datetime-local">
+
+        <button type="submit">Create Challan</button>
+    </form>
+        <div id="createMsg"></div>
+    </section>
+
+    <section>
+        <h3>Search Challans</h3>
+        <input id="searchV">
+        <button id="searchBtn">Search</button>
+        <div id="searchResults"></div>
+    </section>
+
+    <button id="logoutBtn">Logout</button>
+    <a href="/">Home</a>
+</div>
+<!-- Add this before other scripts -->
+<!-- Load auth.js FIRST -->
+<script src="/js/auth.js"></script>
+<script src="/js/admin-dashboard.js"></script>
+<script>
+    console.log('=== AUTH.JS CHECK ===');
+    console.log('checkAuth function:', typeof checkAuth);
+    console.log('getAuthHeaders function:', typeof getAuthHeaders);
+    console.log('storeAuthData function:', typeof storeAuthData);
+    console.log('========================');
+</script>
+
+<script>
+    // Form debug script
+    console.log('=== FORM DEBUG ===');
+    console.log('Form element:', document.getElementById('createForm'));
+    console.log('Vehicle input:', document.getElementById('vnum'));
+    console.log('Violation input:', document.getElementById('vtype'));
+    console.log('Amount input:', document.getElementById('amount'));
+    console.log('Due date input:', document.getElementById('duedate'));
+    console.log('==================');
+</script>
+</body>
+</html>
