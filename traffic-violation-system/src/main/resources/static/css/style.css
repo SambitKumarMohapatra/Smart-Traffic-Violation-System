@@ -6,11 +6,16 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: #333;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0;
+    padding: 0;
     min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url("/images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 .container {
@@ -39,7 +44,9 @@ header p {
 
 /* Hero Section */
 .hero-section {
-    background: white;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 15px;
     padding: 50px;
     margin-bottom: 40px;
@@ -68,7 +75,9 @@ header p {
 
 /* Features Section */
 .features-section {
-    background: white;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 15px;
     padding: 40px;
     margin-bottom: 40px;
@@ -92,7 +101,9 @@ header p {
     text-align: center;
     padding: 25px;
     border-radius: 10px;
-    background: #f8f9fa;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -350,4 +361,70 @@ footer {
     .auth-card {
         padding: 20px 15px;
     }
+}
+
+.challan-divider {
+    margin: 20px 0;
+    border: none;
+    border-top: 2px solid #ccc;
+}
+
+
+/* ========================= */
+/* Challan Display Section   */
+/* ========================= */
+
+#challansContainer {
+    margin-top: 30px;
+}
+
+.challans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.challan-card {
+    background: rgba(255, 255, 255, 0.95);  /* Almost solid white */
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    color: #333;  /* Dark readable text */
+}
+
+.challan-card h3 {
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.challan-details p {
+    margin-bottom: 8px;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+/* Status Colors */
+.status-pending {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.status-paid {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.status-overdue {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* No Challan Message */
+.no-challans {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #333;
 }

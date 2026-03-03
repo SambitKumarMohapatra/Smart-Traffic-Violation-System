@@ -1,0 +1,192 @@
+/* ============================= */
+/* GLOBAL PAGE STYLE */
+/* ============================= */
+
+body {
+    background-color: #f0f2f5;   /* Soft light gray background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    color: #2c3e50;               /* Dark gray text */
+}
+
+/* ============================= */
+/* MAIN CONTAINER */
+/* ============================= */
+
+.container {
+    width: 65%;
+    margin: 50px auto;
+    background: #ffffff;          /* Clean white card */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* ============================= */
+/* DASHBOARD TITLE */
+/* ============================= */
+
+.dashboard-title {
+    text-align: center;
+    font-size: 36px;
+    color: #1f3c88;              /* Deep blue for professionalism */
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+/* ============================= */
+/* SECTION HEADINGS */
+/* ============================= */
+
+.section-title {
+    padding: 10px 15px;
+    border-radius: 6px;
+    color: white;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Different Colors for sections */
+
+.create-title {
+    background-color: #f39c12;   /* Orange – creates action visibility */
+}
+
+.search-title {
+    background-color: #27ae60;   /* Green – search / success */
+}
+
+.load-title {
+    background-color: #2980b9;   /* Blue – neutral / information */
+}
+
+/* ============================= */
+/* FORM STYLE */
+/* ============================= */
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #bdc3c7;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/* ============================= */
+/* BUTTON STYLE */
+/* ============================= */
+
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #34495e; /* Dark blue-gray */
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background-color: #2c3e50; /* Darker hover */
+    transform: translateY(-1px);
+}
+
+/* Special Buttons */
+
+#logoutBtn {
+    background-color: #c0392b;   /* Red for logout */
+}
+
+#logoutBtn:hover {
+    background-color: #e74c3c;
+}
+
+/* ============================= */
+/* SEARCH AND LOAD SECTION */
+/* ============================= */
+
+#searchV {
+    width: calc(100% - 110px);
+    display: inline-block;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #bdc3c7;
+    margin-right: 10px;
+}
+
+#searchBtn, #showAllBtn {
+    display: inline-block;
+}
+
+/* ============================= */
+/* CHALLANS DISPLAY CARDS */
+/* ============================= */
+
+.challans-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.challan-card {
+    background-color: #f8f9fa;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #3498db; /* accent line */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.challan-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: #2c3e50;
+}
+
+.challan-details p {
+    margin: 3px 0;
+    font-size: 14px;
+    color: #34495e;
+}
+
+/* Status coloring */
+.status-pending { color: #f39c12; font-weight: 600; }
+.status-paid { color: #27ae60; font-weight: 600; }
+.status-overdue { color: #e74c3c; font-weight: 600; }
+
+/* Horizontal line separator between challans */
+.challan-card + .challan-card {
+    border-top: 1px solid #dcdde1;
+}
+
+/* ============================= */
+/* LINKS */
+/* ============================= */
+
+a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #2980b9;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}

@@ -116,6 +116,7 @@ async function payChallan(challanId, amount) {
 
         const orderData = await orderResponse.json();
         console.log('✅ Order created:', orderData);
+        console.log('✅ Order created:', orderData);
 
         // Razorpay options
         const options = {

@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     console.log('✅ User authenticated:', auth.role);
 
-    loadAllChallans();
 
     // Add create challan functionality
     const createForm = document.getElementById('createForm');
@@ -48,8 +47,19 @@ document.addEventListener('DOMContentLoaded', function() {
             if (vehicleNo) {
                 searchChallans(vehicleNo);
             } else {
-                loadAllChallans();
+                console.log('⚠️ No vehicle number entered');
+                showMessage('searchResults', 'Please enter a vehicle number to search.', true);
             }
+        });
+    }
+
+    // Show all challans button
+    const showAllBtn = document.getElementById('showAllBtn');
+    if (showAllBtn) {
+        console.log('✅ Show All button found');
+        showAllBtn.addEventListener('click', function () {
+            console.log('📋 Show All clicked');
+            loadAllChallans();
         });
     }
 
@@ -235,6 +245,7 @@ function displayChallans(challans, containerId) {
                     ${challan.dueDate ? `<p><strong>Due Date:</strong> ${new Date(challan.dueDate).toLocaleDateString()}</p>` : ''}
                 </div>
             </div>
+            <hr class="challan-divider">
         `;
     });
     html += '</div>';

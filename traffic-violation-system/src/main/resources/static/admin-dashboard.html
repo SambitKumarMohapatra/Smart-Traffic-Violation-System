@@ -1,62 +1,64 @@
 <!doctype html>
 <html>
-<head><meta charset="utf-8"><title>Admin Dashboard</title>
-    <link rel="stylesheet" href="/css/style.css">
+<head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/admin-style.css">
+</head>
+
 <body>
+
 <div class="container">
-    <h2>Admin Dashboard</h2>
 
+    <h1 class="dashboard-title">Admin Dashboard</h1>
+
+    <!-- Create Challan Section -->
     <section>
-        <h3>Create Challan</h3>
+        <h3 class="section-title create-title">Create Challan</h3>
+
         <form id="createForm">
-        <label>Vehicle Number</label>
-        <input id="vnum" type="text" required>
+            <label>Vehicle Number</label>
+            <input id="vnum" type="text" required>
 
-        <label>Violation Type</label>
-        <input id="vtype" type="text">
+            <label>Violation Type</label>
+            <input id="vtype" type="text">
 
-        <label>Amount</label>
-        <input id="amount" type="number" step="0.01">
+            <label>Amount</label>
+            <input id="amount" type="number" step="0.01">
 
-        <label>Due Date</label>
-        <input id="duedate" type="datetime-local">
+            <label>Due Date</label>
+            <input id="duedate" type="datetime-local">
 
-        <button type="submit">Create Challan</button>
-    </form>
+            <button type="submit">Create Challan</button>
+        </form>
+
         <div id="createMsg"></div>
     </section>
 
+    <!-- Search Challan Section -->
     <section>
-        <h3>Search Challans</h3>
-        <input id="searchV">
+        <h3 class="section-title search-title">Search Challans</h3>
+
+        <input id="searchV" placeholder="Enter Vehicle Number">
         <button id="searchBtn">Search</button>
+
         <div id="searchResults"></div>
     </section>
 
+    <!-- Load All Section -->
+    <section>
+        <h3 class="section-title load-title">Load All Challans</h3>
+        <button id="showAllBtn">Show All Challans</button>
+    </section>
+
     <button id="logoutBtn">Logout</button>
+    <br>
     <a href="/">Home</a>
+
 </div>
-<!-- Add this before other scripts -->
-<!-- Load auth.js FIRST -->
+
 <script src="/js/auth.js"></script>
 <script src="/js/admin-dashboard.js"></script>
-<script>
-    console.log('=== AUTH.JS CHECK ===');
-    console.log('checkAuth function:', typeof checkAuth);
-    console.log('getAuthHeaders function:', typeof getAuthHeaders);
-    console.log('storeAuthData function:', typeof storeAuthData);
-    console.log('========================');
-</script>
 
-<script>
-    // Form debug script
-    console.log('=== FORM DEBUG ===');
-    console.log('Form element:', document.getElementById('createForm'));
-    console.log('Vehicle input:', document.getElementById('vnum'));
-    console.log('Violation input:', document.getElementById('vtype'));
-    console.log('Amount input:', document.getElementById('amount'));
-    console.log('Due date input:', document.getElementById('duedate'));
-    console.log('==================');
-</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 
-const RAZORPAY_KEY_ID = "RAZORPAY_KEY_ID";
+const RAZORPAY_KEY_ID = "razorpay.key_id";
 
 async function payChallan(challanId, amount) {
   const token = localStorage.getItem('token');
